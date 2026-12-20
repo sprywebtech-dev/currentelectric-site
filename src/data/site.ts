@@ -7,7 +7,7 @@ export const SITE_URL = 'https://currentelectricqca.com';
 export const LIGHTGALLERY_LICENSE_KEY = '';
 
 /** Cloudflare Turnstile site key (public). Empty until go-live; set with TURNSTILE_HOSTNAMES in wrangler.jsonc. */
-export const TURNSTILE_SITEKEY = '';
+export const TURNSTILE_SITEKEY = '0x4AAAAAAG461M1Do1fEYKLT';
 
 
 export const business = {

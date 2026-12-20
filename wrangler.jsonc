@@ -17,9 +17,9 @@
     "FROM_EMAIL": "noreply@currentelectricqca.com",
     "FROM_NAME": "Current Electric Inc. Website",
     "SUBJECT": "New Lead - Current Electric Inc.",
-    // Cloudflare Turnstile: leave empty until go-live (turns it off). At go-live set "currentelectricqca.com,www.currentelectricqca.com"
-    // (the widget's hostnames) together with TURNSTILE_SITEKEY in src/data/site.ts and the TURNSTILE_SECRET secret.
-    "TURNSTILE_HOSTNAMES": ""
+    // Cloudflare Turnstile: the widget's hostnames. Set = forms require a valid token, and it fails closed
+    // (a missing/empty TURNSTILE_SECRET rejects every lead). Forms on workers.dev no longer work.
+    "TURNSTILE_HOSTNAMES": "currentelectricqca.com,www.currentelectricqca.com"
   },
   // Secrets (set with `npx wrangler secret put NAME`, never in this file): BREVO_API_KEY, FORM_RECIPIENTS, TURNSTILE_SECRET
   "d1_databases": [
