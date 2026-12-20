@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/schema';
+---
+<BaseLayout
+  title="Privacy Policy - Current Electric Inc."
+  description="Privacy Policy Effective Date: April 2, 2026 At Current Electric, we are committed to protecting your privacy. This policy explains our practices regarding the collection and use of your personal data. 1. Information We Collect We collect information that you voluntarily provide to us, as well as information collected automatically…"
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy-policy/' }])]}
+>
+  <section class="policy-section">
+    <div class="container policy">
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> April 2, 2026</p>
+      <p>At Current Electric, we are committed to protecting your privacy. This policy explains our practices regarding the collection and use of your personal data.</p>
+
+      <h3>1. Information We Collect</h3>
+      <p>We collect information that you voluntarily provide to us, as well as information collected automatically through your use of our website.</p>
+      <ul>
+        <li><strong>Personal Information:</strong> When you fill out a contact form on our website, we may collect your name, email address, phone number, and any other details you provide to help us address your inquiry.</li>
+        <li><strong>Usage Data:</strong> We automatically collect certain information when you visit our site, such as your IP address, browser type, operating system, referring URLs, and pages viewed.</li>
+      </ul>
+
+      <h3>2. How We Collect Information</h3>
+      <ul>
+        <li><strong>Contact Forms:</strong> We collect personal information directly from you when you submit a request for service or information.</li>
+        <li><strong>Cookies and Tracking Technologies:</strong> We use “cookies” and similar tracking technologies to track activity on our website.</li>
+        <li><strong>Google Analytics:</strong> We use Google Analytics to monitor and analyze web traffic. Google Analytics collects data about website use, which is used to create reports about our site’s activities. You can learn more about how Google uses data <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer noopener">here</a>.</li>
+      </ul>
+
+      <h3>3. How We Use Your Information</h3>
+      <p>We use the information we collect for several purposes:</p>
+      <ul>
+        <li>To provide, operate, and maintain our website.</li>
+        <li>To respond to your comments, questions, and requests for service.</li>
+        <li>To improve our website functionality and user experience.</li>
+        <li>To monitor the usage of our website through Google Analytics.</li>
+        <li>To comply with legal obligations.</li>
+      </ul>
+
+      <h3>4. Sharing Your Information</h3>
+      <p>Current Electric does <strong>not</strong> sell, rent, or lease your personal information to third parties. We may share your information in the following circumstances:</p>
+      <ul>
+        <li><strong>Service Providers:</strong> With third-party vendors who perform services on our behalf (e.g., website hosting or analytics providers like Google).</li>
+        <li><strong>Legal Requirements:</strong> If required to do so by law or in response to valid requests by public authorities.</li>
+      </ul>
+
+      <h3>5. Your Data Protection Rights</h3>
+      <p>Depending on your location, you may have the following rights regarding your data:</p>
+      <ul>
+        <li>The right to access, update, or delete the information we have on you.</li>
+        <li>The right to opt-out of Google Analytics tracking by using the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noreferrer noopener">Google Analytics Opt-out Browser Add-on</a>.</li>
+      </ul>
+
+      <h3>6. Data Security</h3>
+      <p>The security of your data is important to us. We implement a variety of security measures to maintain the safety of your personal information; however, no method of transmission over the Internet is 100% secure.</p>
+
+      <h3>7. Changes to This Privacy Policy</h3>
+      <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the “Effective Date” at the top.</p>
+
+      <hr />
+      <h3>8. Contact Us</h3>
+      <p>If you have any questions about this Privacy Policy, please contact us:</p>
+      <p><strong>Current Electric</strong></p>
+      <p><strong>Website:</strong> <a href="https://currentelectricqca.com" target="_blank" rel="noreferrer noopener">currentelectricqca.com</a></p>
+      <p><strong>Address:</strong> 10058 145th St, Davenport, Iowa 52804, United States</p>
+      <p><strong>Phone:</strong> 563-579-3360</p>
+      <p><strong>Email:</strong> jmiller@currentelectricqca.com</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-section { padding-top: 60px; }
+  .policy {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+  .policy h1 { margin: 32.7px 0; }
+  .policy p { margin: 16px 0; }
+  .policy h3 { margin: 31.3px 0; font-weight: 900; }
+  .policy ul {
+    margin: 16px 0;
+    padding-left: 40px;
+  }
+  .policy hr {
+    width: 100%;
+    margin: 28px 0;
+    border: 0;
+    border-top: 2px solid currentColor;
+    opacity: 0.4;
+  }
+</style>

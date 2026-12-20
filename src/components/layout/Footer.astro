@@ -1,0 +1,70 @@
+---
+/** Footer: copyright (year kept current by a small script), privacy link, service areas, credit. */
+import { business, cities } from '../../data/site';
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__left">
+      <p>© <span data-current-year>{new Date().getFullYear()}</span> Current Electric. All rights reserved. | <a href="/privacy-policy/">Privacy Policy</a></p>
+    </div>
+    <div class="footer__right">
+      <p>Quad Cities Electrical Contractor · Licensed in Iowa and Illinois</p>
+      <p class="footer__credit">website by <a href="https://sprywebtech.com">Spry Web Tech</a></p>
+    </div>
+  </div>
+  <nav class="container footer__areas" aria-label="Service areas">
+    <a href="/service-areas/" class="footer__areas-title">Service Areas:</a>
+    <ul>
+      {cities.map((c) => (
+        <li><a href={`/${c.slug}/`}>{c.name}, {c.state}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <script is:inline>
+    // The year is set at build time; this keeps it current between rebuilds.
+    document.querySelectorAll('[data-current-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+  </script>
+</footer>
+
+<style>
+  .footer__inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 20px;
+  }
+  .footer__left p { margin-bottom: 8px; }
+  .footer__left a { color: #fff; }
+  .footer__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .footer__credit,
+  .footer__credit a { color: #d1d1d1; }
+  .footer__areas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    padding-bottom: 24px;
+    font-size: 14px;
+    color: #d1d1d1;
+  }
+  .footer__areas ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer__areas a { color: #d1d1d1; }
+  .footer__areas a:hover { color: var(--color-amber); }
+  .footer__areas-title { font-weight: 700; }
+  @media (max-width: 767px) {
+    .footer__inner { flex-direction: column; }
+    .footer__right { align-items: flex-start; text-align: left; }
+  }
+</style>

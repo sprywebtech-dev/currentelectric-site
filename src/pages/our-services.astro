@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/sections/Faq.astro';
+import Gallery from '../components/ui/Gallery.astro';
+import { servicesFaqs } from '../data/faqs';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
+import cable from '../assets/images/gallery/burried-electrical-cable.webp';
+import meter from '../assets/images/gallery/electric-meter-upgrade.webp';
+import fanPanel from '../assets/images/gallery/fan-control-panel.webp';
+import work0312 from '../assets/images/gallery/electrical-work-0312.webp';
+import mainPower from '../assets/images/gallery/main-power-connection-to-electrical-meter.webp';
+import outsideMeter from '../assets/images/gallery/ouside-meter-connection.webp';
+import warehouse from '../assets/images/gallery/ware-house-electrical-ligting-install.webp';
+import van from '../assets/images/about/current-electric-company-van.webp';
+
+const path = '/our-services/';
+const description =
+  'Current Electric offers expert residential electrical services in the Quad Cities. We specialize in EV chargers, panel upgrades, lighting, and code corrections.';
+
+const services = [
+  {
+    title: 'Electrical Upgrades & Service Improvements',
+    text: 'Upgrading your electrical system ensures your home can safely handle today’s power demands. We provide professional upgrades that improve performance, safety, and long-term reliability.',
+    items: [
+      '100 and 200 amp electrical service upgrades',
+      'Federal Pacific panel replacements',
+      'Full electrical system upgrades for older homes',
+      'Dedicated circuits for appliances and high-demand equipment',
+    ],
+  },
+  {
+    title: 'Lighting Installation & Design',
+    text: 'Lighting plays a major role in both the functionality and feel of your home. We offer customized lighting solutions that enhance comfort, efficiency, and style.',
+    items: [
+      'Custom home lighting design and layout',
+      'LED lighting upgrades for energy efficiency',
+      'Recessed lighting installation',
+      'Landscape and security lighting solutions',
+    ],
+  },
+  {
+    title: 'Smart & Energy-Efficient Solutions',
+    text: 'Modern electrical systems can help you save energy and improve convenience. We install advanced solutions that give you more control over your home.',
+    items: [
+      'Wireless lighting controls and smart switches',
+      'Energy-saving and green lighting solutions',
+      'Motion sensors for lighting and security',
+      'Automated lighting systems for convenience and efficiency',
+    ],
+  },
+  {
+    title: 'Safety & Protection Solutions',
+    text: 'Your family’s safety is our top priority. We install and upgrade electrical components designed to reduce risks and protect your home.',
+    items: [
+      'Smoke prevention and detection device installation',
+      'Child-proof (tamper-resistant) outlets',
+      'Shock prevention devices (GFCI/AFCI protection)',
+      'Electrical safety inspections and hazard detection',
+    ],
+  },
+  {
+    title: 'Specialty Installations & Custom Work',
+    text: 'Every home has unique electrical needs. We provide custom installations to support your lifestyle and improve functionality.',
+    items: [
+      'Specialty receptacles for appliances and equipment',
+      'Soffit outlet installations for seasonal lighting',
+      'Home standby generator installation and setup',
+      'Custom wiring solutions for unique residential needs',
+    ],
+  },
+  {
+    title: 'Electrical Inspections & Troubleshooting',
+    text: 'If you’re experiencing electrical issues or need peace of mind, we provide thorough inspections and expert diagnostics.',
+    items: [
+      'Comprehensive electrical inspections for homeowners',
+      'Pre-purchase and safety inspections',
+      'Troubleshooting flickering lights, outages, and breaker issues',
+      'Recommendations for repairs, upgrades, or code compliance',
+    ],
+  },
+];
+
+const gallery = [
+  { src: cable, alt: 'Burried electrical cable' },
+  { src: meter, alt: 'Electric meter upgrade' },
+  { src: fanPanel, alt: 'Fan control panel' },
+  { src: work0312, alt: 'IMG' },
+  { src: mainPower, alt: 'Main power connection to electrical meter' },
+  { src: outsideMeter, alt: 'Ouside meter connection' },
+  { src: warehouse, alt: 'Ware house electrical ligting install' },
+  { src: van, alt: 'Current Electric Company Van' },
+];
+---
+<BaseLayout
+  title="Our Services - Current Electric Inc."
+  description={description}
+  schema={[
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Our Services', path }]),
+    serviceSchema({ name: 'Residential Electrical Services', serviceType: 'Residential electrician', description, path }),
+    faqSchema(servicesFaqs, path),
+  ]}
+>
+  <section class="page-top">
+    <div class="container svc">
+      <h1 class="svc__h1">Residential Electrical Services</h1>
+      <div class="svc__intro">
+        <p>
+          At Current Electric, we provide a full range of residential electrical services designed to keep your home
+          safe, efficient, and up to modern standards. Whether you need a simple repair, a system upgrade, or a complete
+          electrical installation, our experienced team delivers reliable solutions tailored to your home.
+        </p>
+        <p>We proudly serve homeowners throughout the Quad Cities, including Davenport, Bettendorf, Moline, Rock Island, Blue Grass, Walcott, Buffalo and surrounding areas.</p>
+      </div>
+      <h2 class="svc__h2">Our Services</h2>
+      <div class="svc__grid">
+        {services.map((s) => (
+          <article class="card">
+            <h3 class="card__title">{s.title}</h3>
+            <p class="card__text">{s.text}</p>
+            <ul class="svc__list">
+              {s.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+        <article class="card">
+          <h3 class="card__title">Reliable Service You Can Trust</h3>
+          <p class="card__text">
+            Since 1994, Current Electric has been committed to providing homeowners in the Quad Cities with dependable
+            service and high-quality workmanship. No matter the size of the project, we approach every job with
+            professionalism, attention to detail, and a focus on safety.
+          </p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Schedule Your Service Today</h3>
+          <p class="card__text">
+            If you’re looking for a trusted residential electrician in Davenport, Bettendorf, Moline, or Rock Island,
+            Current Electric is here to help. Contact us today to schedule service or request an estimate.
+          </p>
+          <a href="/contact-us/" class="btn">Schedule A Quote</a>
+        </article>
+      </div>
+      <Gallery items={gallery} columns={4} columnsTablet={4} columnsMobile={1} gap="10px" gapTablet="10px" gapMobile="10px" aspectRatio="1 / 1" />
+    </div>
+  </section>
+
+  <section>
+    <div class="container svc-faq">
+      <Faq faqs={servicesFaqs} id="services" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .svc {
+    padding-top: 100px;
+    padding-bottom: 40px;
+  }
+  .svc__h1 { margin-bottom: 30px; }
+  .svc__intro { margin-bottom: 50px; }
+  .svc__intro p + p { margin-top: 22.4px; }
+  .svc__h2 { margin-bottom: 30px; }
+  .svc__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px var(--column-gap);
+    margin-bottom: 30px;
+  }
+  .svc__list {
+    margin: 0;
+    padding-left: 40px;
+  }
+  .svc-faq {
+    padding-top: 40px;
+    padding-bottom: 100px;
+  }
+  @media (max-width: 1119px) {
+    .svc__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 479px) {
+    .svc__h1 { font-size: 2.2rem; }
+    .svc__h2 { font-size: 2rem; }
+  }
+</style>

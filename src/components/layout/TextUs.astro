@@ -1,0 +1,59 @@
+---
+/** Floating "Text Us" button (phones only, below 768px), shown on every page load; × hides it for that page. */
+import Icon from '../ui/Icon.astro';
+import { business } from '../../data/site';
+---
+<div class="text-us" data-text-us>
+  <a href={business.smsHref} class="text-us__link">
+    <span class="text-us__label">Text Us</span>
+    <Icon name="chat-bubbles" size={32} />
+  </a>
+  <button type="button" class="text-us__close" data-text-us-close>
+    <Icon name="close" size={11} />
+    <span class="sr-only">Hide the Text Us button</span>
+  </button>
+</div>
+
+<style>
+  .text-us { display: none; }
+  @media (max-width: 767px) {
+    .text-us {
+      display: block;
+      position: fixed;
+      right: 15px;
+      bottom: 15px;
+      z-index: 150;
+    }
+    .text-us[hidden] { display: none; }
+  }
+  .text-us__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px;
+    border: 1px solid rgb(189 189 189 / 0.64);
+    border-radius: 8px;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+  }
+  .text-us__label { font-size: 12px; }
+  .text-us__close {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(210 210 210 / 0.74);
+    color: #fff;
+    transform: translate(-19px, -11px);
+    cursor: pointer;
+  }
+</style>

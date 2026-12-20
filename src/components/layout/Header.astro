@@ -1,0 +1,202 @@
+---
+/**
+ * Fixed header over the page: a top bar (licence + emergency line) and the main bar (logo, menu, CTA).
+ * Once the page scrolls, the header slides up by the top bar's height so only the main bar stays visible.
+ * Below 768px the menu becomes an off-canvas panel opened by the "Menu" button.
+ */
+import { Image } from 'astro:assets';
+import logo from '../../assets/images/brand/current-electric-logo.svg';
+import Icon from '../ui/Icon.astro';
+import { nav, business } from '../../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="header" data-header>
+  <div class="header__top">
+    <p>Licensed in Iowa and Illinois</p>
+    <p>24 Hour Emergency Service · Call {business.telephoneDisplay}</p>
+  </div>
+  <div class="header__bar">
+    <a href="/" class="header__logo" aria-label={`${business.shortName} home`}>
+      <Image src={logo} alt="Current Electric logo" width={200} loading="eager" />
+    </a>
+    <div class="header__right">
+      <nav class="nav" aria-label="Main">
+        <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-list" data-nav-toggle>
+          <Icon name="menu" size={36} />
+          <span class="nav__toggle-label">Menu</span>
+        </button>
+        <div class="nav__panel" id="nav-list" data-nav-panel>
+          <div class="nav__panel-top">
+            <button type="button" class="nav__close" data-nav-close>
+              <Icon name="close" size={24} />
+              <span class="sr-only">Close menu</span>
+            </button>
+          </div>
+          <ul class="nav__list">
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} class:list={['nav__link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="nav__backdrop" data-nav-close></div>
+      </nav>
+      <a href={business.telHref} class="btn header__call">Click To Call</a>
+      <a href="/contact-us/" class="btn header__cta">Request A Service</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 200;
+    --slide: -40px;
+    transition: transform 0.2s ease;
+  }
+  .header.is-scrolled { transform: translateY(var(--slide)); }
+
+  .header__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 40px;
+    padding: 5px 50px;
+    line-height: 1.4;
+  }
+  .header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 50px;
+    background: rgb(0 0 0 / 0.66);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .header__logo { flex: none; }
+  .header__logo img { width: 200px; height: auto; }
+  .header__right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  /* Menu */
+  .nav__toggle,
+  .nav__panel-top,
+  .nav__backdrop { display: none; }
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav__link {
+    display: block;
+    padding: 15px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background-color var(--transition), color var(--transition);
+  }
+  .nav__link:hover,
+  .nav__link.is-active {
+    background: var(--color-amber);
+    color: #000;
+  }
+
+  .header__cta:hover,
+  .header__call:hover { background: #f5b00b; }
+  .header__call { display: none; }
+
+  @media (max-width: 1023px) {
+    .header__top,
+    .header__bar { padding-inline: 25px; }
+  }
+
+  @media (max-width: 767px) {
+    .header { --slide: -55px; }
+    .header__top,
+    .header__bar { padding-inline: 15px; }
+    .header__top p { flex: 1; text-align: center; }
+    .header__logo img { width: 144px; }
+    .header__right { gap: 30px; }
+    .header__cta { display: none; }
+    .header__call {
+      display: inline-flex;
+      padding: 8px 16px;
+    }
+
+    .nav__toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-text);
+      cursor: pointer;
+    }
+    .nav__toggle-label { font-size: 16px; line-height: 1.4; }
+    .nav__panel {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 1000;
+      width: 90%;
+      overflow-y: auto;
+      background: #000;
+      transform: translate3d(-100%, 0, 0);
+      visibility: hidden;
+      transition: transform 0.3s ease, visibility 0.3s ease;
+    }
+    .nav.is-open .nav__panel {
+      transform: none;
+      visibility: visible;
+    }
+    .nav__panel-top {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px 15px;
+      border-bottom: 1px solid #eee;
+    }
+    .nav__close {
+      display: flex;
+      padding: 6px;
+      border: 0;
+      background: none;
+      color: var(--color-text);
+      cursor: pointer;
+    }
+    .nav__list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .nav__list li { border-bottom: 1px solid #eee; }
+    .nav__link {
+      padding: 20px;
+      border-radius: 0;
+      line-height: 1.4;
+    }
+    .nav__link.is-active { background: var(--color-amber); color: #000; }
+    .nav.is-open .nav__backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgb(0 0 0 / 0.3);
+    }
+  }
+</style>

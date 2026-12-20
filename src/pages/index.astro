@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RequestPanel from '../components/sections/RequestPanel.astro';
+import Icon, { type IconName } from '../components/ui/Icon.astro';
+import { FORM_NAMES } from '../data/forms';
+
+const services: { icon: IconName; title: string; text: string; items: string[] }[] = [
+  {
+    icon: 'house',
+    title: 'Residential Electrician',
+    text: 'Current Electric provides dependable residential electrical services built around quality workmanship and practical design.',
+    items: [
+      'Troubleshooting and repair of common household electrical issues',
+      'Installation of outlets, switches, lighting, and ceiling fans',
+      'Electrical panel upgrades and circuit additions',
+      'Safe, code-compliant work with a focus on your home’s needs',
+    ],
+  },
+  {
+    icon: 'clock',
+    title: '24/7 Repair Service',
+    text: 'Our emergency repair service ensures your home stays safe and powered, no matter the time of day or night.',
+    items: [
+      'Fast response for power outages and urgent electrical issues',
+      'Diagnosis and repair of tripped breakers and faulty wiring',
+      'Emergency service for sparking outlets, burning smells, or hazards',
+      'Reliable repairs that restore safety and functionality quickly',
+    ],
+  },
+  {
+    icon: 'clipboard-check',
+    title: 'Realtor Services',
+    text: 'We provide thorough electrical services to identify issues, ensure safety, and help transactions move forward with confidence.',
+    items: [
+      'Whole-house inspection repairs',
+      'Identification of outdated wiring, code violations, and safety concerns',
+      'Fixed rate pricing and fast turnaround',
+      'Recommendations for upgrades or repairs to meet current standards',
+    ],
+  },
+  {
+    icon: 'diagram',
+    title: 'Custom Wiring Design',
+    text: 'From smart home integration to future-ready wiring, we ensure everything is safe, efficient, and built to last.',
+    items: [
+      'Personalized wiring plans for new and existing homes',
+      'Smart home, lighting, and automation integration',
+      'Dedicated circuits for appliances and specialty equipment',
+      'Code-compliant design with safety and efficiency in mind',
+    ],
+  },
+  {
+    icon: 'helmet-safety',
+    title: 'Special Installations',
+    text: 'We work closely with builders and homeowners to deliver reliable, high-quality installations.',
+    items: [
+      'Electric-Car charger outlets',
+      'Generators and transfer switches',
+      'Swimming pools',
+      'Fire damage repair',
+      '100/200 AMP meter upgrade',
+    ],
+  },
+  {
+    icon: 'house-circle-check',
+    title: 'Remodels and Updates',
+    text: 'We modernize your electrical system to match your renovation while improving safety, performance, and convenience.',
+    items: [
+      'Electrical upgrades for kitchens, bathrooms, and additions',
+      'Rewiring outdated or unsafe electrical systems',
+      'Panel upgrades to support increased power demands',
+      'Installation of modern lighting, outlets, and switches',
+    ],
+  },
+];
+---
+<BaseLayout
+  title="Current Electric Inc. - Current Electric Inc."
+  description="Serving the Quad Cities since 1994, Current Electric provides top-rated residential electrical services and 24/7 emergency repairs. Get a quote today!"
+>
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">⚡ Serving the Quad Cities since 1994</p>
+        <h1 class="hero__title">Residential Electrical Work Done Right</h1>
+        <p>
+          Current Electric is a locally owned electrical contractor serving the Quad Cities with dependable residential,
+          and electrical repair services. We deliver quality work on time and on budget, backed by honest service and
+          decades of experience. We service Davenport, Bettendorf, Moline, Rock Island, Blue Grass, Buffalo, and Walcott
+          and surrounding areas.
+        </p>
+        <div class="hero__actions">
+          <a href="/contact-us/" class="btn hero__btn-main">Request Services</a>
+          <a href="/contact-us/" class="btn hero__btn-realtor">
+            <Icon name="house" size={24} />
+            Realtors! Fast Service and Repairs
+          </a>
+        </div>
+      </div>
+      <RequestPanel id="home-form" formName={FORM_NAMES.home} class="hero__panel" />
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="container">
+      <h2 class="services__title">Electrical Services</h2>
+      <p class="services__intro">
+        Current Electric provides electrical contractor service across three core areas, helping homeowners, businesses,
+        builders, and property professionals get dependable results.
+      </p>
+      <div class="services__grid">
+        {services.map((s) => (
+          <article class="card">
+            <span class="services__icon"><Icon name={s.icon} size={24} /></span>
+            <h3 class="card__title">{s.title}</h3>
+            <p class="card__text">{s.text}</p>
+            <ul class="icon-list">
+              {s.items.map((item) => (
+                <li><Icon name="bolt" />{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <div class="services__actions">
+        <a href="/our-services/" class="btn btn--outline">Learn More About Our Services</a>
+        <a href="/contact-us/" class="btn">Schedule A Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container split split--stack-xl">
+      <div class="about__box">
+        <h3 class="about__title">Built on Integrity and Quality</h3>
+        <div class="about__text">
+          <p>
+            Current Electric has established an unparalleled reputation for customer satisfaction. Every project, large
+            or small, is approached with a commitment to quality service, dependable results, and honest communication.
+          </p>
+          <p>
+            Since 1994, we have worked hard for our customers, building a strong reputation throughout the Quad Cities
+            area including Davenport, IA, Bettendor, IA, Buffalo, IA, Walcott, IA, Rock Island, IL, Moline, IL, and
+            surrounding areas. Our team is highly trained, experienced, and committed to continuous education so we stay
+            current with the changing world of electrical technology.
+          </p>
+          <p>
+            Times and technologies have changed, but our focus on honest service has not. Customers return because they
+            know the job will be done right. We deliver quality work, on time, and on budget.
+          </p>
+        </div>
+      </div>
+      <div class="about__box">
+        <h3 class="about__title">Forward Thinking, Not Stuck in the Past</h3>
+        <div class="about__text">
+          <p>
+            Current Electric is locally owned and operated, licensed in the entire state of Iowa and Illinois, and known
+            for being forward thinking. Experience does not mean holding onto outdated ideas. We keep an eye on what is
+            next in lighting, electrical systems, and installation methods so customers get practical solutions for today
+            and tomorrow.
+          </p>
+          <p>Big jobs or small jobs, it does not matter. We have the resources to meet the challenges of your next project.</p>
+        </div>
+        <a href="/contact-us/" class="btn about__btn">Contact Us Now</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero { padding-top: 122px; }
+  .hero__inner {
+    display: flex;
+    gap: var(--column-gap);
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+  .hero__inner > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 30px;
+  }
+  .hero__eyebrow {
+    padding: 8px 20px;
+    border-radius: 24px;
+    background: rgb(245 158 11 / 0.14);
+    font-size: 1.4rem;
+    color: var(--color-amber-light);
+  }
+  .hero__title {
+    font-size: 4.5rem;
+    line-height: 1;
+  }
+  .hero__actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 1px;
+  }
+  .hero__actions .btn { flex: none; }
+  .hero__btn-realtor {
+    flex-direction: row;
+    gap: 0;
+  }
+  .hero__btn-realtor :global(.icon) { margin-right: 20px; margin-left: 4px; }
+
+  /* Services */
+  .services .container {
+    display: flex;
+    flex-direction: column;
+    padding-top: 60px;
+    padding-bottom: 40px;
+  }
+  .services__title { margin-bottom: 8px; }
+  .services__intro {
+    max-width: 700px;
+    margin-bottom: 40px;
+  }
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px var(--column-gap);
+    margin-bottom: 40px;
+  }
+  .services__icon {
+    display: flex;
+    padding: 10px;
+    border: 1px solid var(--color-icon-tile-border);
+    border-radius: 10px;
+    background: var(--color-icon-tile);
+    color: var(--color-text);
+  }
+  .services__actions {
+    display: flex;
+    gap: 15px;
+    align-self: center;
+  }
+
+  /* About */
+  .about .container {
+    padding-top: 40px;
+    padding-bottom: 100px;
+  }
+  .about__box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    border: 1px solid rgb(243 243 243 / 0.05);
+    border-radius: 20px;
+    background: var(--color-panel);
+  }
+  .about__title {
+    margin-bottom: 29px;
+    font-size: 1.8rem;
+  }
+  .about__text p + p { margin-top: 22.4px; }
+  .about__btn { margin-top: 20px; }
+
+  @media (max-width: 1119px) {
+    .services__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 1023px) {
+    .hero__inner { flex-direction: column; }
+  }
+  @media (max-width: 767px) {
+    .hero__title { font-size: 2.4rem; }
+    .hero__actions {
+      flex-direction: column;
+      align-self: stretch;
+    }
+    .hero__actions .btn { flex: 0 1 auto; }
+    .hero__btn-main { width: 100%; }
+    .services__actions { flex-direction: column; align-items: center; }
+  }
+</style>

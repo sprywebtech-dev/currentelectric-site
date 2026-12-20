@@ -1,0 +1,87 @@
+---
+/**
+ * FAQ accordion (bordered, as on the original site). Pair it with faqSchema() so the visible
+ * questions and the JSON-LD come from the same data (src/data/faqs.ts).
+ * `headingTag` / `questionTag` keep the original heading levels per page.
+ */
+import type { Faq } from '../../lib/schema';
+interface Props {
+  faqs: Faq[];
+  id: string;
+  heading?: string;
+  headingTag?: 'h2' | 'h4';
+  questionTag?: 'h3' | 'h5';
+  class?: string;
+}
+const { faqs, id, heading = 'Frequently Asked Questions', headingTag: H = 'h2', questionTag: Q = 'h3', class: className } = Astro.props;
+---
+<div class:list={['faq', className]}>
+  <H class:list={['faq__heading', `faq__heading--${H}`]}>{heading}</H>
+  <div class="faq__list">
+    {faqs.map((f, i) => (
+      <div class="faq__item">
+        <Q class="faq__q">
+          <button type="button" class="faq__button" id={`faq-${id}-button-${i}`} aria-controls={`faq-${id}-panel-${i}`} aria-expanded="false" data-accordion-button>
+            <span class="faq__title" set:html={f.q} />
+            <svg class="faq__icon" viewBox="0 0 320 512" width="23" height="24" aria-hidden="true"><path fill="currentColor" d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg>
+          </button>
+        </Q>
+        <div class="faq__panel" id={`faq-${id}-panel-${i}`} role="region" aria-labelledby={`faq-${id}-button-${i}`} hidden>
+          <div class="faq__answer" set:html={f.a} />
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .faq__heading { margin-bottom: 30px; }
+  .faq__heading--h4 { font-size: var(--fs-h4); }
+  .faq__list {
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+  }
+  .faq__item + .faq__item { border-top: 2px solid #e5e7eb; }
+  .faq__q { font-size: inherit; }
+  .faq__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+  }
+  .faq__item:first-child .faq__button { border-radius: 6px 6px 0 0; }
+  .faq__item:last-child .faq__button { border-radius: 0 0 6px 6px; }
+  .faq__button:hover { background: #f3f4f6; }
+  .faq__button:hover .faq__title { color: #000; }
+  .faq__title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .faq__icon {
+    flex: none;
+    color: #9ca3af;
+    transition: transform 0.3s;
+  }
+  .faq__button[aria-expanded='true'] .faq__icon { transform: rotate(90deg); }
+  .faq__panel {
+    border-top: 2px solid #e5e7eb;
+    background: var(--color-faq-panel);
+  }
+  .faq__item:last-child .faq__panel { border-radius: 0 0 6px 6px; }
+  .faq__answer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 30px 16px;
+  }
+  .faq__answer :global(a) { color: var(--color-amber); }
+  .faq__answer :global(.faq-tel) { color: #fff; text-decoration: underline; }
+</style>

@@ -1,0 +1,196 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/sections/Faq.astro';
+import { realtorFaqs } from '../data/faqs';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
+import inspectionsMatter from '../assets/images/realtor/electrical-inspections-matter.webp';
+import inspector from '../assets/images/realtor/electrical-inspector-with-notebook.webp';
+import couple from '../assets/images/realtor/couple-after-buying-new-home.webp';
+import repairs from '../assets/images/realtor/electrical-repairs-after-home-inspection.webp';
+import trusted from '../assets/images/realtor/trusted-by-homeowners-and-realtors.webp';
+
+const path = '/realtor-services/';
+const description =
+  'Need fast electrical repairs for a real estate transaction? Current Electric helps Quad Cities realtors with inspection report repairs and code compliance.';
+const sizes = '(max-width: 767px) 100vw, 600px';
+---
+<BaseLayout
+  title="Realtor Services - Current Electric Inc."
+  description={description}
+  schema={[
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Realtor Services', path }]),
+    serviceSchema({ name: 'Realtor Electrical Services', serviceType: 'Post-inspection electrical repairs', description, path }),
+    faqSchema(realtorFaqs, path),
+  ]}
+>
+  <section class="page-top">
+    <div class="container realtor">
+      <h1 class="realtor__h1">Realtor Electrical Services</h1>
+      <h2 class="realtor__h2">Professional Electrical Inspections for Home Buyers &amp; Sellers</h2>
+      <div class="realtor__intro">
+        <p>
+          Current Electric provides thorough residential electrical inspections to support real estate transactions
+          throughout the Quad Cities, including Davenport, Bettendorf, Moline, and Rock Island. Whether you’re buying,
+          selling, or representing a client, our inspections help identify potential electrical issues before they become
+          costly problems.
+        </p>
+        <p>We work closely with homeowners, buyers, and realtors to ensure every property is safe, code-compliant, and ready for closing.</p>
+      </div>
+
+      <div class="split split--stack-lg split--reverse realtor__row">
+        <div class="realtor__copy prose">
+          <h3>Why Electrical Inspections Matter</h3>
+          <p class="realtor__lead">
+            Electrical systems play a critical role in the safety and functionality of a home. Undetected issues can lead
+            to safety hazards, failed inspections, or delays in the closing process.
+          </p>
+          <div>
+            <p>Our inspections provide peace of mind by identifying:</p>
+            <ul>
+              <li>Outdated or unsafe electrical panels (including Federal Pacific panels)</li>
+              <li>Improper wiring or code violations</li>
+              <li>Overloaded circuits or insufficient electrical capacity</li>
+              <li>Faulty outlets, switches, and fixtures</li>
+              <li>Potential fire or shock hazards</li>
+            </ul>
+          </div>
+        </div>
+        <div class="realtor__media">
+          <Image src={inspectionsMatter} alt="Electrical inspections matter" widths={[400, 600]} sizes={sizes} loading="eager" />
+        </div>
+      </div>
+
+      <div class="split split--stack-lg realtor__row">
+        <div class="realtor__media">
+          <Image src={inspector} alt="Electrical inspector with notebook" widths={[400, 600]} sizes={sizes} />
+        </div>
+        <div class="realtor__copy prose">
+          <h3>What’s Included in Our Services</h3>
+          <div>
+            <p>Our comprehensive residential electrical services are designed to give you a clear understanding of the home’s electrical system.</p>
+            <ul>
+              <li>Evaluation of electrical panels and service capacity</li>
+              <li>Inspection of wiring, outlets, switches, and fixtures</li>
+              <li>Testing of GFCI and AFCI protection devices</li>
+              <li>Identification of safety concerns and code issues</li>
+              <li>Clear recommendations for repairs or upgrades</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="split split--stack-lg split--reverse realtor__row">
+        <div class="realtor__copy prose">
+          <h3>Service Reports That Help You Close</h3>
+          <div>
+            <p>
+              We provide straightforward, easy-to-understand findings that can be used during negotiations or to plan
+              necessary repairs. Whether you’re a buyer looking for confidence or a seller preparing your home for the
+              market, our inspections help ensure a smoother transaction.
+            </p>
+            <ul>
+              <li>Clear explanation of issues and priorities</li>
+              <li>Guidance on required vs. recommended repairs</li>
+              <li>Support for real estate negotiations</li>
+              <li>Fast turnaround to keep your timeline on track</li>
+            </ul>
+          </div>
+        </div>
+        <div class="realtor__media">
+          <Image src={couple} alt="Couple after buying new home" widths={[400, 600]} sizes={sizes} />
+        </div>
+      </div>
+
+      <div class="split split--stack-lg realtor__row">
+        <div class="realtor__media">
+          <Image src={repairs} alt="Electrical repairs after home inspection" widths={[400, 600]} sizes={sizes} />
+        </div>
+        <div class="realtor__copy prose">
+          <h3>Electrical Repairs</h3>
+          <div>
+            <p>
+              If issues are identified, Current Electric can handle all necessary repairs quickly and professionally.
+              This helps eliminate the need to coordinate multiple contractors and keeps your transaction moving forward.
+            </p>
+            <ul>
+              <li>Panel replacements and service upgrades</li>
+              <li>Wiring corrections and code compliance updates</li>
+              <li>Outlet, switch, and lighting repairs</li>
+              <li>Safety upgrades including GFCI/AFCI protection</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="split split--stack-lg split--reverse realtor__row">
+        <div class="realtor__copy prose">
+          <h3>Trusted by Homeowners &amp; Realtors</h3>
+          <p>
+            Since 1994, Current Electric has built a reputation for reliable service and quality workmanship throughout
+            the Quad Cities. Realtors and homeowners trust us to provide honest assessments and dependable solutions.
+          </p>
+        </div>
+        <div class="realtor__media">
+          <Image src={trusted} alt="Trusted by homeowners and realtors" widths={[400, 600]} sizes={sizes} />
+        </div>
+      </div>
+
+      <div class="realtor__cta prose">
+        <h2>Schedule Our Services Today</h2>
+        <p>
+          If you’re buying or selling a home in Davenport, Bettendorf, Moline, Rock Island, Buffalo, Bluegrass, Walcott or
+          surrounding areas contact Current Electric today to schedule a professional residential electrical inspection.
+        </p>
+        <p>Ensure your transaction moves forward with confidence, safety, and peace of mind.</p>
+      </div>
+      <a href="/contact-us/" class="btn">Let's Create A Partnership</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container realtor-faq">
+      <Faq faqs={realtorFaqs} id="realtor" />
+      <a href="/contact-us/" class="btn">Let's Create A Partnership</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .realtor {
+    padding-top: 100px;
+    padding-bottom: 40px;
+  }
+  .realtor__h1 { margin-bottom: 8px; }
+  .realtor__h2 {
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+  }
+  .realtor__intro { margin-bottom: 60px; }
+  .realtor__intro p + p { margin-top: 22.4px; }
+  .realtor__row { margin-bottom: 60px; }
+  .realtor__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .realtor__copy.prose > * + * { margin-top: 0; }
+  .realtor__copy h3 { margin: 0 0 20px; }
+  .realtor__copy div > * + * { margin-top: 16px; }
+  .realtor__media :global(img) { width: 600px; max-width: 100%; }
+  .realtor__cta { margin-bottom: 30px; }
+  .realtor__cta h2 { margin-top: 0; margin-bottom: 32px; }
+  .realtor__cta h2 + p { margin-top: 0; }
+  .realtor-faq {
+    padding-top: 40px;
+    padding-bottom: 100px;
+  }
+  .realtor-faq :global(.faq) { margin-bottom: 40px; }
+  @media (max-width: 1023px) {
+    .realtor__media { display: flex; justify-content: center; }
+  }
+  @media (max-width: 767px) {
+    .realtor__h1 { font-size: 2.2rem; }
+    .realtor__h2 { font-size: 1.4rem; }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+/** Site-wide layout: <head> (SEO, social, analytics, schema), header, footer and the "Text Us" button. */
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import TextUs from '../components/layout/TextUs.astro';
+import Analytics from '../components/seo/Analytics.astro';
+import { SITE_URL, business } from '../data/site';
+import { businessSchema, websiteSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description?: string;
+  robots?: string;
+  /** Absolute URL or site path of the social sharing image. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** Extra JSON-LD objects for this page. */
+  schema?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+  ogImage = '/icon-512.png',
+  ogImageAlt = `${business.shortName} logo`,
+  schema = [],
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const ogImageAbs = new URL(ogImage, SITE_URL).href;
+const jsonLd = [businessSchema(), websiteSchema(), ...schema];
+---
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  {description && <meta name="description" content={description}>}
+  <meta name="robots" content={robots}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content={business.name}>
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={title}>
+  {description && <meta property="og:description" content={description}>}
+  <meta property="og:image" content={ogImageAbs}>
+  <meta property="og:image:alt" content={ogImageAlt}>
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content={title}>
+  {description && <meta name="twitter:description" content={description}>}
+  <meta name="twitter:image" content={ogImageAbs}>
+  <meta name="geo.region" content="US-IA">
+  <meta name="geo.placename" content="Davenport, Iowa">
+  <meta name="geo.position" content={`${business.geo.latitude};${business.geo.longitude}`}>
+  <meta name="ICBM" content={`${business.geo.latitude}, ${business.geo.longitude}`}>
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" href="/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="preload" href="/fonts/arimo-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <Analytics />
+
+  {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Header />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  <TextUs />
+  <script>import '../scripts/site.ts';</script>
+  <script>import '../scripts/forms.ts';</script>
+</body>
+</html>

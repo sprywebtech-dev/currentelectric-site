@@ -1,0 +1,241 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/sections/Faq.astro';
+import Icon from '../components/ui/Icon.astro';
+import { emergencyFaqs } from '../data/faqs';
+import { business } from '../data/site';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
+import van from '../assets/images/emergency/current-electric-van_crp_rsz.webp';
+
+const path = '/24-hour-electrician-davenport-ia/';
+const description =
+  'Fast, reliable 24-hour electrician in Davenport, IA for emergency repairs, outages, and expert electrical services anytime.';
+const problemsA = [
+  'Power outages affecting part of the home',
+  'Breakers that keep tripping',
+  'Burning smells near outlets, switches, or panels',
+  'Flickering or dimming lights',
+  'Dead outlets or switches',
+];
+const problemsB = [
+  'Sparking electrical components',
+  'Storm-related electrical damage',
+  'Damaged service equipment',
+  'Unsafe or outdated panels',
+  'Urgent troubleshooting for electrical hazards',
+];
+---
+<BaseLayout
+  title="24-Hour Electrician in Davenport, IA"
+  description={description}
+  schema={[
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Emergency Services', path }]),
+    serviceSchema({ name: '24 Hour Emergency Electrician', serviceType: 'Emergency electrical repair', description, path }),
+    faqSchema(emergencyFaqs, path),
+  ]}
+>
+  <section class="page-top">
+    <div class="container emg">
+      <div class="emg__head">
+        <h1 class="emg__h1">24 Hour Electrician Davenport IA</h1>
+        <div class="emg__head-cta">
+          <a href="/contact-us/" class="btn btn--square emg__cta--desktop">Request 24 Hour Emergency Service</a>
+          <a href={business.telHref} class="btn btn--square emg__cta--phone">Request 24 Hour Emergency Service</a>
+        </div>
+      </div>
+      <div class="emg__intro">
+        <p>
+          When electrical problems happen at night, on weekends, or at the worst possible time, you need a residential
+          electrician you can trust. Current Electric provides 24 hour electrician service in Davenport, Iowa for
+          homeowners who need fast, professional help with urgent electrical issues. From sudden power loss and tripped
+          breakers to burning smells, damaged outlets, or unsafe wiring concerns, we respond with safety and reliability
+          in mind.
+        </p>
+        <p>
+          Our current residential services already include electrical upgrades, inspections, troubleshooting, safety
+          improvements, lighting, dedicated circuits, and panel-related work, which makes this page a natural extension of
+          the company’s existing residential service offerings. The current site also highlights 24 Hour Emergency
+          Service and service throughout Davenport and the surrounding Quad Cities.
+        </p>
+      </div>
+      <div class="split split--stack-lg">
+        <div class="emg__col">
+          <h2 class="emg__h2">Emergency Residential Electrician Service in Davenport</h2>
+          <p class="emg__text">
+            Some electrical issues cannot wait until normal business hours. If your home has an electrical problem that
+            could affect safety, power, or essential systems, Current Electric can help identify the issue and provide
+            the right repair solution.
+          </p>
+          <Image src={van} alt="Current electric van" widths={[300, 600]} sizes="(max-width: 767px) 100vw, 600px" loading="eager" />
+        </div>
+        <div class="emg__col">
+          <p class="emg__bold">We help Davenport and Quad City homeowners with problems such as:</p>
+          <div class="emg__lists">
+            <ul class="icon-list emg__list">
+              {problemsA.map((p) => <li><Icon name="circle-check" />{p}</li>)}
+            </ul>
+            <ul class="icon-list emg__list">
+              {problemsB.map((p) => <li><Icon name="circle-check" />{p}</li>)}
+            </ul>
+          </div>
+          <p class="emg__bold">We have been providing emergency electrician services to the Quad Cities since 1994.</p>
+          <div>
+            <a href="/contact-us/" class="btn btn--square emg__cta--desktop">Request 24 Hour Emergency Service</a>
+            <a href={business.telHref} class="btn btn--square emg__cta--phone">Request 24 Hour Emergency Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container emg-more">
+      <h2 class="emg-more__h2">24 Hour Electrician for Davenport Homeowners</h2>
+      <div class="prose">
+        <p>
+          When you call for emergency residential service, you want more than a temporary fix. You want an electrician who
+          can diagnose the issue correctly, explain what is happening, and make repairs that protect your home and family.
+        </p>
+        <p>Current Electric helps homeowners in Davenport with a wide range of residential electrical needs, including:</p>
+        <ul>
+          <li>Electrical troubleshooting and diagnostics</li>
+          <li>Breaker and panel issue investigation</li>
+          <li>Outlet and switch repairs</li>
+          <li>GFCI and AFCI safety upgrades</li>
+          <li>Dedicated circuit installation</li>
+          <li>Electrical service upgrades</li>
+          <li>Lighting and security lighting repairs</li>
+          <li>Safety inspections after electrical concerns</li>
+          <li>Recommendations for older or outdated systems</li>
+        </ul>
+        <p>
+          The existing services page specifically mentions <strong>100 and 200 amp service upgrades</strong>,
+          <strong>Federal Pacific panel replacements</strong>, <strong>GFCI/AFCI protection</strong>,
+          <strong>safety inspections</strong>, and troubleshooting for
+          <strong>flickering lights, outages, and breaker issues</strong>, so those are strong topics to reinforce on this
+          page as well.
+        </p>
+        <h3>Why Call for Emergency Electrical Service Right Away</h3>
+        <p>
+          Some home electrical problems are more than just inconvenient. They can create a risk of shock, damaged
+          appliances, or fire. Calling a qualified residential electrician quickly can help reduce those risks and prevent
+          further damage.
+        </p>
+        <p>You should call right away if you notice:</p>
+        <ul>
+          <li>A burning smell from your panel or outlets</li>
+          <li>Repeated breaker trips</li>
+          <li>Buzzing from switches or electrical panels</li>
+          <li>Sparking outlets</li>
+          <li>Partial power loss in the home</li>
+          <li>Water exposure near electrical systems</li>
+          <li>Damage after a storm</li>
+          <li>A panel that feels hot</li>
+          <li>Lights dimming when appliances start</li>
+        </ul>
+        <h3>Serving Davenport and the Quad Cities</h3>
+        <p>
+          Current Electric serves homeowners in Davenport and throughout the Quad Cities. The current services page also
+          references Bettendorf, Moline, Rock Island, Blue Grass, Walcott, Buffalo, and surrounding areas.
+        </p>
+        <p>
+          If you are searching for a 24 hour electrician in Davenport, IA, Current Electric is ready to help with
+          residential troubleshooting, urgent repairs, and electrical safety concerns.
+        </p>
+        <h3>Call Current Electric for 24 Hour Residential Electrical Service</h3>
+        <p>
+          If you need a residential emergency electrician in Davenport, do not ignore warning signs or wait for the problem
+          to get worse. Current Electric provides dependable residential service backed by experience, attention to
+          detail, and a strong focus on safety. The current site states the company has served homeowners since 1994 and
+          emphasizes dependable workmanship and professionalism.
+        </p>
+        <p>Call <strong>563-579-3360</strong> now to request 24 hour electrical service in Davenport, IA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container emg-faq">
+      <Faq faqs={emergencyFaqs} id="emergency" />
+      <a href="/contact-us/" class="btn emg-faq__btn">Get 24/7 Emergency Services <Icon name="arrow-right" size="0.9em" /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .emg {
+    padding-top: 100px;
+    padding-bottom: 40px;
+  }
+  .emg__head {
+    display: flex;
+    gap: var(--column-gap);
+    margin-bottom: 30px;
+  }
+  .emg__head > :first-child { flex: 66 1 0; min-width: 0; align-self: center; }
+  .emg__head-cta {
+    flex: 34 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .emg__intro { margin-bottom: 40px; }
+  .emg__intro p + p { margin-top: 22.4px; }
+  .emg__col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .emg__h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+  }
+  .emg__text { margin-bottom: 30px; }
+  .emg__bold {
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .emg__lists {
+    display: flex;
+    width: 100%;
+    margin-bottom: 30px;
+  }
+  .emg__list :global(.icon) { color: var(--color-amber); }
+  .emg__cta--phone { display: none; }
+
+  .emg-more {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .emg-more__h2 { margin-bottom: 20px; }
+
+  .emg-faq {
+    display: flex;
+    flex-direction: column;
+    padding-top: 40px;
+    padding-bottom: 100px;
+  }
+  .emg-faq :global(.faq) { margin-bottom: 40px; }
+  .emg-faq__btn {
+    align-self: center;
+    gap: 4px;
+  }
+
+  @media (max-width: 1119px) {
+    .emg__head { flex-direction: column; }
+  }
+  @media (max-width: 1023px) {
+    .emg__col { align-items: center; text-align: center; }
+    .emg__lists { justify-content: space-between; text-align: left; }
+  }
+  @media (max-width: 767px) {
+    .emg__cta--desktop { display: none; }
+    .emg__cta--phone { display: inline-flex; }
+    .emg__lists { flex-direction: column; gap: 15px; }
+  }
+  @media (max-width: 479px) {
+    .emg__h1 { text-align: center; font-size: 1.8rem; }
+  }
+</style>

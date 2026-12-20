@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/sections/Faq.astro';
+import BeforeAfter from '../components/ui/BeforeAfter.astro';
+import { aboutFaqs } from '../data/faqs';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+import ballfield from '../assets/images/about/davenport-iowa-ballfield-city.webp';
+import panelBefore from '../assets/images/about/electrical-panel-before.webp';
+import panelAfter from '../assets/images/about/electrical-panel-after.webp';
+import warehouse from '../assets/images/about/warehouse-lighting-install.webp';
+import van from '../assets/images/about/current-electric-company-van.webp';
+
+const path = '/about-us/';
+const sizes = '(max-width: 1023px) 100vw, 609px';
+---
+<BaseLayout
+  title="About Current Electric QCA | Trusted Electricians"
+  description="Learn about Current Electric, a trusted Quad Cities electrical contractor committed to quality service, safety, and customer satisfaction."
+  schema={[
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About Us', path }]),
+    faqSchema(aboutFaqs, path),
+  ]}
+>
+  <section class="page-top">
+    <div class="container about">
+      <h1 class="about__h1">About Current Electric</h1>
+      <h2 class="about__h2">Quad Cities Leading Electrical Contractor</h2>
+
+      <div class="split split--stack-lg about__row">
+        <div class="about__copy">
+          <p>
+            Current Electric is a trusted, full-service residential electrical contractor based in Davenport, Iowa,
+            proudly serving homeowners throughout the Quad Cities, including Davenport, Bettendorf, Moline, Rock Island,
+            and surrounding communities.
+          </p>
+          <p>Since 1994, we’ve built a strong reputation for delivering dependable electrical services, high-quality workmanship, and honest communication.</p>
+          <p>
+            Whether you need electrical repairs, panel upgrades, lighting installation, or complete home wiring, our team
+            provides safe and efficient solutions tailored to your home. We understand the importance of reliable
+            electricity in your daily life, and we’re committed to keeping your home powered, safe, and up to code.
+          </p>
+        </div>
+        <div class="about__media">
+          <Image src={ballfield} alt="Davenport iowa ballfield city" widths={[400, 600]} sizes={sizes} loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+
+      <div class="split split--stack-lg split--reverse about__row">
+        <div class="about__media">
+          <BeforeAfter before={panelBefore} after={panelAfter} beforeAlt="Electrical panel before" afterAlt="Electrical panel after" label="Electrical panel before and after comparison" />
+        </div>
+        <div class="about__copy">
+          <h3 class="about__h3">Our Commitment to Quality</h3>
+          <p>
+            At Current Electric, customer satisfaction is our top priority. We’ve successfully completed residential
+            electrical projects across Davenport, Bettendorf, Moline, and Rock Island, earning the trust of homeowners
+            through consistent results and reliable service.
+          </p>
+          <p>Every project, large or small, is completed with attention to detail and strict adherence to current electrical codes and safety standards.</p>
+          <p>Our goal is to provide long-lasting solutions that improve both the safety and functionality of your home.</p>
+        </div>
+      </div>
+
+      <div class="split split--stack-lg about__row">
+        <div class="about__copy">
+          <h3 class="about__h3">Experienced &amp; Continuously Trained</h3>
+          <p>
+            At Current Electric, we are highly trained and experienced in all aspects of residential electrical work. We
+            stay up to date with the latest technologies, including energy-efficient systems and smart home integrations,
+            so we can offer modern solutions for today’s homeowners.
+          </p>
+          <p>From troubleshooting electrical issues to designing complete wiring systems, we bring knowledge, precision, and professionalism to every job.</p>
+        </div>
+        <div class="about__media">
+          <Image src={warehouse} alt="Warehouse Lighting Install" widths={[400, 800]} sizes={sizes} />
+        </div>
+      </div>
+
+      <div class="split split--stack-lg split--reverse about__row">
+        <div class="about__media">
+          <Image src={van} alt="Current Electric Company Van" widths={[400, 800]} sizes={sizes} />
+        </div>
+        <div class="about__copy prose">
+          <h3 class="about__h3">Proudly Serving the Quad Cities</h3>
+          <p>As a locally established electrical contractor, Current Electric is proud to serve the Quad Cities community, including:</p>
+          <ul>
+            <li>Davenport, IA</li>
+            <li>Bettendorf, IA</li>
+            <li>Moline, IL</li>
+            <li>Rock Island, IL</li>
+          </ul>
+          <p>
+            We are committed to building long-term relationships with homeowners by providing reliable service and
+            exceptional results. When you choose Current Electric, you’re choosing a team that values your safety, your
+            home, and your peace of mind.
+          </p>
+        </div>
+      </div>
+
+      <Faq faqs={aboutFaqs} id="about" headingTag="h4" questionTag="h5" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+  .about__h1 { margin-bottom: 10px; }
+  .about__h2 {
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+  }
+  .about__row { margin-bottom: 60px; }
+  .about__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .about__copy > p + p { margin-top: 22.4px; }
+  .about__copy.prose > p + p,
+  .about__copy.prose > ul + p { margin-top: 16px; }
+  .about__h3 { margin-bottom: 30px; }
+  .about__copy.prose .about__h3 { margin: 0 0 30px; }
+  .about__copy.prose > .about__h3 + p { margin-top: 0; }
+  .about__media :global(img) { width: auto; max-width: 100%; }
+  .about__media > :global(img) { width: 100%; height: auto; }
+  @media (max-width: 1023px) {
+    .about__media { display: flex; justify-content: center; }
+  }
+  @media (max-width: 767px) {
+    .about__h1 { font-size: 2.2rem; }
+    .about__h2 { font-size: 1.4rem; }
+  }
+</style>

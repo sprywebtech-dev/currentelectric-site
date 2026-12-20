@@ -1,0 +1,215 @@
+---
+/**
+ * Location pages (/electrician-<city>-<st>/), one per city in src/data/site.ts, with content from
+ * src/data/locations.ts. Linked from /service-areas/ and the footer.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RequestPanel from '../components/sections/RequestPanel.astro';
+import Faq from '../components/sections/Faq.astro';
+import Icon from '../components/ui/Icon.astro';
+import { cities, business, type City } from '../data/site';
+import { locations, type Location } from '../data/locations';
+import { FORM_NAMES } from '../data/forms';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
+
+export function getStaticPaths() {
+  return cities.map((city) => ({ params: { slug: city.slug }, props: { city, loc: locations[city.slug] } }));
+}
+
+interface Props { city: City; loc: Location }
+const { city, loc } = Astro.props;
+const path = `/${city.slug}/`;
+const nearby = cities.filter((c) => c.slug !== city.slug);
+
+const serviceLinks = [
+  { icon: 'house', title: 'Residential Electrical Services', text: `Repairs, panel and service upgrades, lighting, safety devices, generators and custom wiring for ${city.name} homes.`, href: '/our-services/', label: 'Our Services' },
+  { icon: 'clipboard-check', title: 'Realtor Services', text: `Fast electrical repairs after a home inspection, so ${city.name} transactions stay on schedule.`, href: '/realtor-services/', label: 'Realtor Services' },
+  { icon: 'clock', title: '24/7 Emergency Service', text: 'Burning smells, sparking outlets, outages or a hot panel? Call any time, day or night.', href: '/24-hour-electrician-davenport-ia/', label: 'Emergency Services' },
+] as const;
+---
+<BaseLayout
+  title={loc.title}
+  description={loc.description}
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Service Areas', path: '/service-areas/' },
+      { name: `${city.name}, ${city.state}`, path },
+    ]),
+    serviceSchema({ name: `Residential Electrician in ${city.name}, ${city.state}`, serviceType: 'Residential electrician', description: loc.description, path, city }),
+    faqSchema(loc.faqs, path),
+  ]}
+>
+  <section class="page-top">
+    <div class="container loc-hero">
+      <div class="loc-hero__copy">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/service-areas/">Service Areas</a> <span aria-hidden="true">/</span> <span>{city.name}, {city.state}</span>
+        </nav>
+        <p class="loc-hero__eyebrow">⚡ Serving {city.name} and the Quad Cities since 1994</p>
+        <h1>{loc.h1}</h1>
+        {loc.intro.map((p) => <p>{p}</p>)}
+        <div class="loc-hero__actions">
+          <a href="#request" class="btn">Request Service</a>
+          <a href={business.telHref} class="btn btn--outline">Call {business.telephoneDisplay}</a>
+        </div>
+      </div>
+      <div id="request">
+        <RequestPanel id="location-form" formName={FORM_NAMES.location} />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split split--stack-lg loc-local">
+      <div class="loc-local__copy">
+        <h2>{loc.localHeading}</h2>
+        {loc.local.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="loc-local__media">
+        <Image src={loc.image} alt={loc.imageAlt} widths={[400, 800]} sizes="(max-width: 1023px) 100vw, 609px" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container loc-services">
+      <div class="card loc-jobs">
+        <h2 class="loc-jobs__title">{loc.jobsHeading}</h2>
+        <ul class="icon-list loc-jobs__list">
+          {loc.jobs.map((j) => <li><Icon name="bolt" />{j}</li>)}
+        </ul>
+      </div>
+      <div class="loc-services__grid">
+        {serviceLinks.map((s) => (
+          <article class="card">
+            <span class="loc-services__icon"><Icon name={s.icon} size={24} /></span>
+            <h3 class="card__title">{s.title}</h3>
+            <p class="card__text">{s.text}</p>
+            <a href={s.href} class="btn btn--outline">{s.label}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container loc-faq">
+      <Faq faqs={loc.faqs} id={city.slug} heading={`${city.name} Electrician FAQ`} />
+    </div>
+  </section>
+
+  <section>
+    <div class="container loc-nearby">
+      <h2>Other Areas We Serve</h2>
+      <ul>
+        {nearby.map((c) => <li><a href={`/${c.slug}/`}>Electrician in {c.name}, {c.state}</a></li>)}
+      </ul>
+      <p>
+        Not listed? We also serve Blue Grass, Walcott and other communities around the Quad Cities. <a href="/contact-us/">Contact us</a> to
+        check your address.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .loc-hero {
+    display: flex;
+    gap: var(--column-gap);
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .loc-hero > * { flex: 1 1 0; min-width: 0; }
+  .loc-hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 22px;
+  }
+  .crumbs { font-size: 14px; color: #d1d1d1; }
+  .crumbs a { color: #d1d1d1; }
+  .loc-hero__eyebrow {
+    padding: 8px 20px;
+    border-radius: 24px;
+    background: rgb(245 158 11 / 0.14);
+    font-size: 1.2rem;
+    color: var(--color-amber-light);
+  }
+  .loc-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .loc-local {
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .loc-local__copy h2 { margin-bottom: 20px; font-size: var(--fs-h3); }
+  .loc-local__copy p + p { margin-top: 16px; }
+  .loc-local__media :global(img) {
+    width: 100%;
+    max-height: 460px;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+  .loc-services {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .loc-jobs__title { font-size: 1.6rem; }
+  .loc-jobs__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px var(--column-gap);
+    width: 100%;
+  }
+  .loc-services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--column-gap);
+  }
+  .loc-services__grid .card__text { flex: 1; }
+  .loc-services__icon {
+    display: flex;
+    padding: 10px;
+    border: 1px solid var(--color-icon-tile-border);
+    border-radius: 10px;
+    background: var(--color-icon-tile);
+  }
+  .loc-faq {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .loc-nearby {
+    padding-top: 40px;
+    padding-bottom: 100px;
+  }
+  .loc-nearby h2 { margin-bottom: 20px; font-size: var(--fs-h3); }
+  .loc-nearby ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px var(--column-gap);
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 1119px) {
+    .loc-services__grid { grid-template-columns: minmax(0, 1fr); }
+    .loc-nearby ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1023px) {
+    .loc-hero { flex-direction: column; }
+  }
+  @media (max-width: 767px) {
+    .loc-hero h1 { font-size: 2.2rem; }
+    .loc-jobs__list,
+    .loc-nearby ul { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

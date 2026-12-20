@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { cities } from '../data/site';
+import { locations } from '../data/locations';
+import { breadcrumbSchema } from '../lib/schema';
+
+const path = '/service-areas/';
+const iowa = cities.filter((c) => c.state === 'IA');
+const illinois = cities.filter((c) => c.state === 'IL');
+const groups = [
+  { name: 'Iowa', list: iowa },
+  { name: 'Illinois', list: illinois },
+];
+---
+<BaseLayout
+  title="Service Areas | Current Electric Quad Cities Electrician"
+  description="Residential electrician for the Quad Cities in Iowa and Illinois: Davenport, Bettendorf, Rock Island, Moline, East Moline, Buffalo, Coal Valley and more."
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Service Areas', path }])]}
+>
+  <section class="page-top">
+    <div class="container areas">
+      <p class="areas__eyebrow">⚡ Licensed in Iowa and Illinois</p>
+      <h1>Service Areas</h1>
+      <p class="areas__intro">
+        Current Electric is based in Davenport, Iowa, and has served homeowners on both sides of the Mississippi since
+        1994. Choose your city to see the work we do there most often, answers to local questions and how to reach us.
+        We also serve Blue Grass, Walcott and other nearby communities, and our 24/7 emergency service covers the whole
+        Quad Cities area.
+      </p>
+      {groups.map((g) => (
+        <div class="areas__group">
+          <h2>{g.name}</h2>
+          <div class="areas__grid">
+            {g.list.map((c) => (
+              <a href={`/${c.slug}/`} class="card areas__card">
+                <span class="areas__icon"><Icon name="bolt" size={20} /></span>
+                <h3 class="card__title">{c.name}, {c.state}</h3>
+                <p>{locations[c.slug].localHeading}</p>
+                <span class="areas__more">Electrician in {c.name} <Icon name="arrow-right" size="0.9em" /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="areas__cta">
+        <a href="/contact-us/" class="btn">Request A Service</a>
+        <a href="tel:+15635793360" class="btn btn--outline">Call 563-579-3360</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .areas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+  .areas__eyebrow {
+    margin-bottom: 30px;
+    padding: 8px 20px;
+    border-radius: 24px;
+    background: rgb(245 158 11 / 0.14);
+    font-size: 1.2rem;
+    color: var(--color-amber-light);
+  }
+  .areas h1 { margin-bottom: 20px; }
+  .areas__intro {
+    max-width: 800px;
+    margin-bottom: 50px;
+  }
+  .areas__group {
+    width: 100%;
+    margin-bottom: 40px;
+  }
+  .areas__group h2 { margin-bottom: 20px; font-size: var(--fs-h3); }
+  .areas__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--column-gap);
+  }
+  .areas__card {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color var(--transition);
+  }
+  .areas__card:hover { border-color: var(--color-amber); }
+  .areas__icon { color: var(--color-amber); }
+  .areas__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    font-weight: 500;
+    color: var(--color-amber);
+  }
+  .areas__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  @media (max-width: 1023px) {
+    .areas__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .areas__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

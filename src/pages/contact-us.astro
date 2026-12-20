@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RequestPanel from '../components/sections/RequestPanel.astro';
+import Icon from '../components/ui/Icon.astro';
+import { FORM_NAMES } from '../data/forms';
+import { business } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+import van from '../assets/images/about/current-electric-company-van.webp';
+
+const path = '/contact-us/';
+---
+<BaseLayout
+  title="Contact Us - Current Electric Inc."
+  description="Contact Current Electric for residential electrical service in the Quad Cities. Call 563-579-3360 for 24/7 emergency service or request a service online."
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact Us', path }])]}
+>
+  <section class="page-top">
+    <div class="container contact">
+      <h1 class="contact__h1">Contact Us Today</h1>
+      <div class="contact__bar">
+        <p>For 24/7 Emergency Services Call <a href={business.telHref}>{business.telephoneDisplay}</a>.</p>
+      </div>
+      <div class="split split--stack-xl">
+        <div class="contact__info">
+          <p class="contact__text">
+            You have a great deal invested in your home. Our electricians will treat it with care. Any electrical service
+            we provide will be handled by a reputable, licensed and insured electrician. You can also get energy-saving
+            electrical solutions!
+          </p>
+          <ul class="contact__list">
+            <li><Icon name="circle-check-outline" size={24} />Licensed, insured and certified electricians</li>
+            <li><Icon name="circle-check-outline" size={24} />Trusted by local contractors</li>
+            <li><Icon name="phone" size={24} /><a href={business.telHref}>{business.telephoneDisplay}</a></li>
+            <li><Icon name="envelope" size={24} /><a href={`mailto:${business.email}`}>{business.email}</a></li>
+          </ul>
+          <Image src={van} alt="Current Electric Company Van" widths={[400, 800]} sizes="(max-width: 1119px) 100vw, 609px" />
+        </div>
+        <RequestPanel id="contact-form" formName={FORM_NAMES.contact} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+  .contact__h1 { margin-bottom: 10px; }
+  .contact__bar {
+    display: inline-block;
+    margin-bottom: 9px;
+    padding: 6px 15px;
+    border-radius: 4px;
+    background: var(--color-amber);
+    font-size: 1.2rem;
+    color: #000;
+  }
+  .contact__bar a {
+    font-weight: 700;
+    color: #000;
+  }
+  .contact__text::after {
+    content: '';
+    display: block;
+    height: 22.4px;
+  }
+  .contact__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .contact__list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .contact__list :global(.icon) { flex: none; }
+  .contact__list a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .contact__list a:hover { color: var(--color-amber); }
+  .contact__info :global(img) { width: 100%; }
+</style>

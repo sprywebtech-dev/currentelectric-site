@@ -1,0 +1,25 @@
+---
+// Shown after a form is sent without JavaScript (the Worker redirects here). Noindex, not in the sitemap.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Thank You - Current Electric Inc." robots="noindex, follow">
+  <section class="page-top">
+    <div class="container thanks">
+      <h1>Thank You!</h1>
+      <p>Your message has been received. We will contact you as soon as possible.</p>
+      <p>For 24/7 emergency service, call <a href="tel:+15635793360">563-579-3360</a>.</p>
+      <a href="/" class="btn">Back to Home</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding-top: 100px;
+    padding-bottom: 160px;
+  }
+</style>
