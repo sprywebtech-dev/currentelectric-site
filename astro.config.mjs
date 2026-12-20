@@ -41,6 +41,9 @@ export default defineConfig({
   site: 'https://currentelectricqca.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // CSS minification merges `-webkit-backdrop-filter` + `backdrop-filter` and keeps only the last one, so
+  // write only the standard property and let Lightning CSS add the prefixes these browsers need (Safari < 18).
+  vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4'] } },
   redirects,
   integrations: [
     mdx(),
