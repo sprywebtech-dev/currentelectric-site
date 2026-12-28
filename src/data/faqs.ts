@@ -14,14 +14,13 @@ export const aboutFaqs: Faq[] = [
 ];
 
 export const servicesFaqs: Faq[] = [
-  { q: 'What residential electrical services does Current Electric offer?', a: 'Current Electric provides a wide range of residential electrical services, including panel upgrades, electrical service updates, standby generator installation, lighting upgrades, recessed lighting, motion sensors, specialty outlets, safety devices, and electrical inspections.' },
+  { q: 'What residential electrical services does Current Electric offer?', a: 'Current Electric provides a wide range of residential electrical services, including panel upgrades, electrical service updates, standby generator installation, lighting upgrades, recessed lighting, motion sensors, specialty outlets, and safety devices.' },
   { q: 'Do you install home standby generators?', a: 'Yes, we install home standby generators to help homeowners maintain power during outages. We can help determine the right generator setup for your home’s size, electrical needs, and backup priorities.' },
   { q: 'Can you replace outdated electrical panels like Federal Pacific panels?', a: 'Yes, we replace outdated and potentially unsafe electrical panels, including Federal Pacific panels. Upgrading an older panel can improve safety, performance, and your home’s ability to handle modern electrical demands.' },
   { q: 'Do you offer 100 amp and 200 amp electrical service upgrades?', a: 'Yes, we provide both 100 amp and 200 amp electrical service upgrades for homes that need increased electrical capacity. These upgrades are often recommended for older homes, remodels, and homes adding new appliances or systems.' },
   { q: 'Do you install LED and energy-efficient lighting?', a: 'Yes, we install LED lighting and other energy-efficient lighting solutions to help improve brightness, reduce maintenance, and lower energy costs. We also offer lighting designs to match the function and style of your home.' },
   { q: 'What kinds of home lighting do you install?', a: 'We install a variety of residential lighting options, including recessed lighting, home lighting designs, landscape lighting, security lighting, soffit outlets for seasonal lighting, and wireless lighting controls.' },
   { q: 'Do you install safety devices like child-proof outlets and shock prevention protection?', a: 'Yes, we install child-proof outlets, GFCI protection, AFCI protection, and other electrical safety devices designed to reduce the risk of shock, fire, and electrical hazards in the home.' },
-  { q: 'Can you perform electrical inspections for homeowners?', a: 'Yes, we provide electrical inspections and electrical safety inspections for homeowners who want to identify hazards, confirm code compliance, or evaluate the condition of their home’s electrical system.' },
   { q: 'Do you install motion sensors and wireless lighting controls?', a: 'Yes, we install motion sensors and wireless lighting controls to improve convenience, security, and energy efficiency in residential properties.' },
   { q: 'What areas do you serve for residential electrical work?', a: 'Current Electric serves homeowners throughout the Quad Cities, including Davenport, Bettendorf, Moline, Rock Island, and surrounding areas.' },
 ];
@@ -43,6 +42,6 @@ export const emergencyFaqs: Faq[] = [
   { q: 'Do you offer 24 hour electrician service in Davenport, IA?', a: 'Yes. Current Electric offers emergency electrical service for residential customers in Davenport and nearby Quad Cities communities to include Buffalo, Blue Grass, and Walcott.' },
   { q: 'What counts as an electrical emergency at home?', a: 'Common emergencies include burning smells, sparking outlets, repeated breaker trips, sudden power loss, storm damage, and unsafe electrical panels.' },
   { q: 'Can you troubleshoot breaker and panel problems?', a: 'Yes. Current Electric handles residential troubleshooting for breaker issues, outages, and panel-related concerns.' },
-  { q: 'Do you provide residential electrical checks after an emergency?', a: 'Yes. If needed, an inspection can help identify hazards, damaged components, and recommended repairs or upgrades.' },
-  { q: 'Do you serve areas outside Davenport?', a: 'We handle a wide range of residential electrical repairs, including panel upgrades, outlet and switch replacements, wiring corrections, GFCI/AFCI installations, and other safety-related fixes.' },
+  { q: 'Do you provide residential electrical checks after an emergency?', a: 'Yes. If needed, we can check for hazards and damaged components and recommend repairs or upgrades.' },
+  { q: 'Do you serve areas outside Davenport?', a: 'Yes. We serve homeowners throughout the Quad Cities, including Bettendorf, Moline, Rock Island, Buffalo, Blue Grass, Walcott, and surrounding areas.' },
 ];
